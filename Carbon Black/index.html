@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="CSS/style.css">
 </head>
 <body>
+  <!-- TITLE SCREEN -->
   <div id="title-screen">
     <img id="bg-image" src="assets/images/Title%20Screen/titlescreen.jpeg" alt="Wasteland">
     <div id="vignette"></div>
@@ -40,12 +41,27 @@
         <button class="menu-btn" id="btn-cancel-wipe">CANCEL</button>
       </div>
     </div>
-
-    <!-- Ambient Wind & Siren Loop -->
-    <audio id="bg-music" loop preload="auto">
-      <source src="assets/audio/music/Desert%20sound%20effects.mp3" type="audio/mpeg">
-    </audio>
   </div>
+
+  <!-- OPENING NARRATIVE TERMINAL CRAWL -->
+  <div id="intro-screen" class="hidden">
+    <div id="intro-scanlines"></div>
+    <div id="intro-container">
+      <div id="intro-header">ARCHIVE LOG // YEAR 2149</div>
+      <div id="intro-text-box">
+        <p id="intro-text"></p><span id="cursor">█</span>
+      </div>
+      <div id="intro-controls">
+        <button class="menu-btn" id="btn-skip-intro">SKIP</button>
+        <button class="menu-btn hidden" id="btn-continue-intro">ENTER THE ASHES</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ambient Wind & Siren Loop -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="assets/audio/music/Desert%20sound%20effects.mp3" type="audio/mpeg">
+  </audio>
 
   <script src="js/main.js"></script>
 </body>
