@@ -13,13 +13,35 @@
 
     <div id="title-content">
       <h1 id="game-title">CARBON BLACK</h1>
-      <p id="subtitle">// POST-WORLD SURVIVAL //</p>
 
       <div id="title-menu">
-        <button class="menu-btn" id="btn-sound">SOUND: OFF</button>
+        <button class="menu-btn" id="btn-new">NEW GAME</button>
+        <button class="menu-btn" id="btn-load">LOAD GAME</button>
+        <button class="menu-btn" id="btn-settings">SETTINGS</button>
+        <button class="menu-btn danger-btn" id="btn-harakiri">HARAKIRI</button>
       </div>
     </div>
-    
+
+    <!-- Settings Overlay -->
+    <div id="modal-settings" class="modal hidden">
+      <div class="modal-box">
+        <h2>// SETTINGS //</h2>
+        <button class="menu-btn" id="btn-sound">SOUND: OFF</button>
+        <button class="menu-btn" id="btn-close-settings">BACK</button>
+      </div>
+    </div>
+
+    <!-- Harakiri (Wipe Save) Overlay -->
+    <div id="modal-harakiri" class="modal hidden">
+      <div class="modal-box">
+        <h2>// HARAKIRI //</h2>
+        <p id="harakiri-msg">PERMANENTLY WIPE ALL SAVED DATA?</p>
+        <button class="menu-btn danger-btn" id="btn-confirm-wipe">CONFIRM WIPE</button>
+        <button class="menu-btn" id="btn-cancel-wipe">CANCEL</button>
+      </div>
+    </div>
+
+    <!-- Ambient Wind & Siren Loop -->
     <audio id="bg-music" loop preload="auto">
       <source src="assets/audio/music/Desert%20sound%20effects.mp3" type="audio/mpeg">
     </audio>
