@@ -13,6 +13,11 @@ body, html {
   overflow: hidden;
 }
 
+.hidden {
+  display: none !important;
+}
+
+/* --- TITLE SCREEN --- */
 #title-screen {
   position: relative;
   width: 100%;
@@ -73,7 +78,7 @@ body, html {
 
 .menu-btn {
   width: 100%;
-  background-color: rgba(10, 15, 10, 0.8);
+  background-color: rgba(10, 15, 10, 0.85);
   color: #a8c69f;
   border: 1px solid #a8c69f;
   padding: 14px 20px;
@@ -107,7 +112,7 @@ body, html {
   color: #050705;
 }
 
-/* Overlay Modals */
+/* --- MODALS --- */
 .modal {
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 0;
@@ -117,10 +122,6 @@ body, html {
   justify-content: center;
   align-items: center;
   padding: 20px;
-}
-
-.modal.hidden {
-  display: none;
 }
 
 .modal-box {
@@ -146,4 +147,80 @@ body, html {
   color: #d96b6b;
   font-size: 0.85rem;
   line-height: 1.4;
+}
+
+/* --- OPENING NARRATIVE TERMINAL CRAWL --- */
+#intro-screen {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background-color: #070a07;
+  color: #a8c69f;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+#intro-scanlines {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.4) 51%);
+  background-size: 100% 4px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+#intro-container {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 420px;
+  height: 88vh;
+  border: 2px solid #52664d;
+  background-color: #0b0f0b;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 0 25px rgba(168, 198, 159, 0.15), inset 0 0 25px rgba(0, 0, 0, 0.9);
+}
+
+#intro-header {
+  border-bottom: 1px solid #52664d;
+  padding-bottom: 10px;
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  color: #7c9475;
+  text-align: center;
+}
+
+#intro-text-box {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 4px;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  text-shadow: 0 0 6px rgba(168, 198, 159, 0.45);
+  white-space: pre-line;
+}
+
+#intro-text {
+  display: inline;
+}
+
+#cursor {
+  display: inline-block;
+  margin-left: 2px;
+  animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+#intro-controls {
+  padding-top: 12px;
+  border-top: 1px solid #52664d;
 }
