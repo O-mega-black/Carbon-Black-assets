@@ -1,1 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CARBON BLACK // TERMINAL</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="crt-screen">
+    <header id="hud-top">
+      <div class="stat-box">HP: <span id="stat-hp">25/25</span></div>
+      <div class="stat-box">AP: <span id="stat-ap">8/8</span></div>
+      <div class="stat-box">RADS: <span id="stat-rads">0</span></div>
+      <div class="stat-box">LOC: <span id="stat-loc">SECTOR 0 - ASH WASTES</span></div>
+    </header>
 
+    <main id="viewport">
+      <canvas id="game-canvas" width="360" height="360"></canvas>
+    </main>
+
+    <section id="console-log">
+      <p>> INITIALIZING CARBON BLACK OS v1.04...</p>
+      <p>> WARNING: ATMOSPHERIC SOOT LEVELS CRITICAL.</p>
+    </section>
+
+    <footer id="controls">
+      <button class="pip-btn" id="btn-inv">INV</button>
+      <button class="pip-btn" id="btn-stat">STAT</button>
+      <button class="pip-btn" id="btn-wait">WAIT</button>
+      <button class="pip-btn" id="btn-audio">AUDIO: OFF</button>
+    </footer>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
