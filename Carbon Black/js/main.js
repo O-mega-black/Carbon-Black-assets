@@ -1,5 +1,11 @@
 const SAVE_KEY = "carbon_black_save_v1";
 
+// Active Game State
+let gameState = {
+  character: null, // "ADRIAN" or "CASSANDRA"
+  gender: null     // "M" or "F"
+};
+
 // Screens
 const titleScreen = document.getElementById("title-screen");
 const introScreen = document.getElementById("intro-screen");
@@ -21,11 +27,13 @@ const harakiriMsg = document.getElementById("harakiri-msg");
 const btnConfirmWipe = document.getElementById("btn-confirm-wipe");
 const btnCancelWipe = document.getElementById("btn-cancel-wipe");
 
-// Intro Crawl Elements
+// Intro Crawl & Dialogue Choice Elements
 const introTextEl = document.getElementById("intro-text");
 const introTextBox = document.getElementById("intro-text-box");
 const btnSkipIntro = document.getElementById("btn-skip-intro");
-const btnContinueIntro = document.getElementById("btn-continue-intro");
+const dialogueChoices = document.getElementById("dialogue-choices");
+const btnChooseAdrian = document.getElementById("btn-choose-adrian");
+const btnChooseCassandra = document.getElementById("btn-choose-cassandra");
 
 let isPlaying = false;
 let typingTimer = null;
@@ -37,7 +45,11 @@ IN THE WINTER OF 2040, THE GREAT REFINERIES AND AI DATA CENTERS BEGAN CHOKING OU
 
 THE SUN VANISHED BEHIND A PERMANENT SHROUD OF BLACK SOOT. TEMPERATURES PLUMMETED AND THEN SKYROCKETED TEMPERATURES SO EXTREME IN EITHER DIRECTION. ACIDIC ASH FELL LIKE SNOW LITTLE DID WE KNOW THAT THE POLLUTION WOULD HAVE A PERMANENT EFFECT.
 
-THE SURFACE IS BOTH A FROZEN WASTELAND AND A HELLISH APOCALYPTIC BONFIRE, THIS AWAKENED ALL MANNER OF DISEASE FROM THE PRIMORDIAL GLACIERS AND PERMAFROST, SOCIETY DEVOLVED PEOPLE BEGAN RAIDING OTHERS AND SCAVENGING AND WHEN IT CAME DOWN TO IT CRIMES AGAINST NATURE, THIS TOXIC SLAG HEAP IS KNOWN ONLY AS THE BIG BLACK.DO NOT TRUST THE SILENCE THERE ARE THINGS IN THE MIST. THERE'S A WAY TO REVERSE IT. BEFORE EVERYTHING FELL AND THE LAW OF THE JUNGLE BECAME THE GOING NORM, THERE WAS A CRAZY MAD SCIENTIST CLAIMED HE HAD IT ALL FIGURED OUT, THAT HE COULD BUILD A MACHINE THAT WOULD GET RID OF THE SMOG AND POLLUTION. BUT THERE I GO PRATTLING ON AGAIN. WHAT DID YOU SAY YOUR NAME WAS AGAIN???`;
+THE SURFACE IS BOTH A FROZEN WASTELAND AND A HELLISH APOCALYPTIC BONFIRE, THIS AWAKENED ALL MANNER OF DISEASE FROM THE PRIMORDIAL GLACIERS AND PERMAFROST, SOCIETY DEVOLVED PEOPLE BEGAN RAIDING OTHERS AND SCAVENGING AND WHEN IT CAME DOWN TO IT CRIMES AGAINST NATURE, THIS TOXIC SLAG HEAP IS KNOWN ONLY AS THE BIG BLACK.
+
+DO NOT TRUST THE SILENCE THERE ARE THINGS IN THE MIST. THERE'S A WAY TO REVERSE IT. BEFORE EVERYTHING FELL AND THE LAW OF THE JUNGLE BECAME THE GOING NORM, THERE WAS A CRAZY MAD SCIENTIST CLAIMED HE HAD IT ALL FIGURED OUT, THAT HE COULD BUILD A MACHINE THAT WOULD GET RID OF THE SMOG AND POLLUTION.
+
+BUT THERE I GO PRATTLING ON AGAIN. WHAT DID YOU SAY YOUR NAME WAS AGAIN???`;
 
 // Check if a saved game exists
 function refreshSaveStatus() {
@@ -75,7 +87,7 @@ function startIntroCrawl() {
 
   introTextEl.textContent = "";
   btnSkipIntro.classList.remove("hidden");
-  btnContinueIntro.classList.add("hidden");
+  dialogueChoices.classList.add("hidden");
 
   let index = 0;
   clearInterval(typingTimer);
@@ -88,7 +100,7 @@ function startIntroCrawl() {
     } else {
       finishIntroCrawl();
     }
-  }, 32); // Typing speed in milliseconds
+  }, 30);
 }
 
 function finishIntroCrawl() {
@@ -96,7 +108,20 @@ function finishIntroCrawl() {
   introTextEl.textContent = introLore;
   introTextBox.scrollTop = introTextBox.scrollHeight;
   btnSkipIntro.classList.add("hidden");
-  btnContinueIntro.classList.remove("hidden");
+  dialogueChoices.classList.remove("hidden");
+}
+
+function selectCharacter(name, gender) {
+  gameState.character = name;
+  gameState.gender = gender;
+
+  // Save initial selection so LOAD GAME becomes active
+  localStorage.setItem(SAVE_KEY, JSON.stringify(gameState));
+  refreshSaveStatus();
+
+  // Visual confirmation inside the dialogue box
+  dialogueChoices.innerHTML = `<div class="dialogue-btn">> IDENTITY CONFIRMED: ${name} (${gender === "M" ? "♂" : "♀"})</div>`;
+  // Next step: load character sprite & S.P.E.C.I.A.L. stats or transition to map!
 }
 
 // 1. NEW GAME -> Launch Narrative Crawl
@@ -108,16 +133,20 @@ btnSkipIntro.addEventListener("click", () => {
   finishIntroCrawl();
 });
 
-btnContinueIntro.addEventListener("click", () => {
-  btnContinueIntro.textContent = "BOOTING CHARACTER PROTOCOL...";
-  // Next step: transition to Character Creation or Wasteland Map!
+btnChooseAdrian.addEventListener("click", () => {
+  selectCharacter("ADRIAN", "M");
+});
+
+btnChooseCassandra.addEventListener("click", () => {
+  selectCharacter("CASSANDRA", "F");
 });
 
 // 2. LOAD GAME
 btnLoad.addEventListener("click", () => {
   const savedData = localStorage.getItem(SAVE_KEY);
   if (savedData) {
-    btnLoad.textContent = "RESTORING SAVE...";
+    gameState = JSON.parse(savedData);
+    btnLoad.textContent = `LOADED: ${gameState.character}`;
   }
 });
 
@@ -152,3 +181,4 @@ btnCancelWipe.addEventListener("click", () => {
 
 // Initialize Menu State
 refreshSaveStatus();
+                             
